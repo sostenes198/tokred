@@ -1,5 +1,7 @@
 **English** | [Português](README.pt-BR.md)
 
+<img src="docs/assets/banner.png" alt="tokred. Measure and reduce the token cost of Claude Code." width="100%">
+
 # tokred
 
 [![CI](https://github.com/sostenes198/tokred/actions/workflows/ci.yml/badge.svg)](https://github.com/sostenes198/tokred/actions/workflows/ci.yml)
