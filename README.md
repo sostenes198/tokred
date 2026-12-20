@@ -1,6 +1,6 @@
 **English** | [Português](README.pt-BR.md)
 
-<img src="docs/assets/banner.png" alt="tokred. Measure and reduce the token cost of Claude Code." width="100%">
+<img src="docs/assets/banner.png" alt="tokred. Rust CLI for Claude Code. Hooks, a measure-only proxy and token cost." width="100%">
 
 # tokred
 
