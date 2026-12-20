@@ -72,6 +72,18 @@ Abra o dashboard ao vivo das suas sessões (precisa do proxy):
 tokred dashboard
 ```
 
+## Demonstração
+
+`tokred stats` numa transcrição sintética de duas mensagens, offline. Não é uma conta real, e a economia fica em zero até os hooks e o proxy terem rodado de fato.
+
+![tokred stats numa transcrição sintética](docs/assets/stats-demo.gif)
+
+Imagem estática: [docs/assets/stats-demo.png](docs/assets/stats-demo.png). Vídeo: [docs/assets/stats-demo.mp4](docs/assets/stats-demo.mp4).
+
+`tokred metrics` grava o mesmo período num relatório HTML autocontido:
+
+![Relatório HTML do tokred metrics](docs/assets/metrics-report.png)
+
 ## Comandos
 
 | Comando | O que faz |

@@ -72,6 +72,18 @@ Open the live dashboard of your sessions (needs the proxy):
 tokred dashboard
 ```
 
+## Demo
+
+`tokred stats` on a synthetic transcript of two messages, offline. Nothing here is a live account, and the savings stay at zero until the hooks and the proxy have actually run.
+
+![tokred stats on a synthetic transcript](docs/assets/stats-demo.gif)
+
+Still image: [docs/assets/stats-demo.png](docs/assets/stats-demo.png). Video: [docs/assets/stats-demo.mp4](docs/assets/stats-demo.mp4).
+
+`tokred metrics` writes the same period as a self-contained HTML report:
+
+![tokred metrics HTML report](docs/assets/metrics-report.png)
+
 ## Commands
 
 | Command | What it does |
