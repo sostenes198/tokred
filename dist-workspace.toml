@@ -23,7 +23,7 @@ windows-archive = ".zip"
 checksum = "sha256"
 # Run only the plan step on pull requests
 pr-run-mode = "plan"
-# Dependabot bumps the action versions inside the generated release.yml; accept that instead of
+# Action versions inside the generated release.yml may be bumped by hand; accept that instead of
 # failing the plan step ("out of date contents"). `dist generate` still works when asked.
 allow-dirty = ["ci"]
 

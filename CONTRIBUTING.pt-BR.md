@@ -26,7 +26,7 @@ Você precisa do Rust 1.89 ou mais novo. Na nova pasta, compile com `cargo build
 
 ## Antes de abrir um pull request
 
-Rode a verificação de qualidade descrita em [desenvolvimento](docs/development.pt-BR.md): formatação, Clippy, testes, a geração da documentação e `cargo deny check`. O CI roda as mesmas verificações. Depois, confira esta lista:
+Rode a verificação de qualidade descrita em [desenvolvimento](docs/development.pt-BR.md): formatação, Clippy, testes, a geração da documentação e `cargo deny check bans licenses sources`. O CI roda as mesmas verificações. Depois, confira esta lista:
 
 - [ ] Comportamento novo tem testes; a correção de um bug inclui um teste que reproduz o bug.
 - [ ] Nenhum teste toca o `~/.claude` real, a pasta de dados real nem a rede (use diretórios temporários, `TOKRED_DATA_DIR` e `--claude-dir`).

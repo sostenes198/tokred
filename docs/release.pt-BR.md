@@ -132,4 +132,4 @@ Ele configura o `dist` (a versão do `dist` usada no CI fica fixada nele): os ci
 
 Depois de alterá-lo, execute `dist generate` e faça o commit do `.github/workflows/release.yml` alterado; não edite esse arquivo à mão. `dist plan` mostra o que um release conteria, e `dist build --artifacts=local` compila os arquivos para o alvo da sua máquina sem publicar nada. Instale o `dist` com `cargo install cargo-dist --locked`.
 
-`allow-dirty = ["ci"]` está definido para que as atualizações de versão de actions feitas pelo Dependabot dentro do workflow gerado não façam o `dist plan` falhar com "out of date contents".
+`allow-dirty = ["ci"]` está definido para que atualizações manuais de versão de actions dentro do workflow gerado não façam o `dist plan` falhar com "out of date contents".

@@ -19,6 +19,18 @@ tokred is a local command-line tool for macOS, Linux and Windows. It works in tw
 
 Everything runs on your machine, with no account and no telemetry. Savings figures are estimates, not guarantees.
 
+## Why I built it
+
+I wanted to know where the tokens of my own Claude Code sessions went, and to cut the part that could be avoided: delegated work running on a bigger model than it needs, file reads that add nothing to the task, and tool results much larger than the question. tokred measures first and changes behaviour only when you switch it on, so the savings it reports can be checked against what was actually sent.
+
+Engineering highlights:
+
+- **Clean architecture in Rust:** 14 crates, pure domain logic in `tokred-core`, I/O only at the edges, one composition point (the binary), `unsafe_code = forbid`.
+- **Fail-open by design:** a hook that errors, panics or times out exits 0 with no output, so tokred can never block Claude Code.
+- **Release engineering:** cross-platform builds with `dist`, installers that verify SHA-256 checksums, and a smoke test of every published release on native runners and on Alpine, Debian and Fedora containers.
+- **Quality gate in CI:** formatting, Clippy (pedantic), tests on Linux, macOS and Windows, coverage, MSRV, license and source checks, CodeQL.
+- **Decision log:** every non-obvious choice is written down in [docs/decisions.md](docs/decisions.md).
+
 ## Requirements
 
 - [Claude Code](https://code.claude.com)
@@ -103,6 +115,19 @@ Still image: [docs/assets/stats-demo.png](docs/assets/stats-demo.png). Video: [d
 Every command and option: [commands](docs/commands.md).
 
 ## How it works
+
+```mermaid
+flowchart LR
+    CC[Claude Code] -->|hook event, JSON on stdin| H[tokred hooks<br/>fail-open]
+    H -->|decision or hint| CC
+    CC -->|API requests| P[local proxy<br/>127.0.0.1, optional]
+    P -->|forwarded| API[Anthropic API]
+    H --> DB[(SQLite<br/>local metrics)]
+    P --> DB
+    T[session transcripts] --> M[tokred stats / metrics]
+    DB --> M
+    DB --> D[live dashboard]
+```
 
 Claude Code runs a tokred hook before or after certain events and passes JSON on stdin; tokred answers with a decision or a one-line hint. Hooks are fail-open: on any error, panic or timeout they exit 0 with no output, so a bug in tokred cannot block Claude Code. The proxy, when enabled, forwards each request to the Anthropic API and records what passed through. See [architecture](docs/architecture.md).
 
