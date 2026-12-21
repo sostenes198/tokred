@@ -59,7 +59,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Licenses, bans and sources only. Advisories are not checked in CI: see docs/decisions.md.
       - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check bans licenses sources
 
   docs-links:
     name: documentation

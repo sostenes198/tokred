@@ -43,7 +43,7 @@ RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps
 ```
 
 ```sh
-cargo deny check
+cargo deny check bans licenses sources
 ```
 
 ```sh

@@ -19,6 +19,18 @@ O tokred é uma ferramenta de linha de comando local para macOS, Linux e Windows
 
 Tudo roda na sua máquina, sem conta e sem telemetria. Os números de economia são estimativas, não garantias.
 
+## Por que eu fiz
+
+Eu queria saber para onde iam os tokens das minhas próprias sessões do Claude Code e cortar a parte evitável: trabalho delegado rodando num modelo maior do que precisa, leituras de arquivo que não acrescentam nada à tarefa e resultados de ferramenta muito maiores do que a pergunta. O tokred mede primeiro e só muda o comportamento quando você liga, então a economia que ele reporta pode ser conferida contra o que de fato foi enviado.
+
+Destaques de engenharia:
+
+- **Arquitetura limpa em Rust:** 14 crates, regras de domínio puras no `tokred-core`, I/O só nas bordas, um único ponto de composição (o binário), `unsafe_code = forbid`.
+- **Fail-open por projeto:** um hook que dá erro, pânico ou timeout sai com código 0 e sem saída, então o tokred nunca bloqueia o Claude Code.
+- **Engenharia de release:** builds multiplataforma com `dist`, instaladores que verificam o checksum SHA-256 e um smoke test de cada release publicada em runners nativos e em containers Alpine, Debian e Fedora.
+- **Portão de qualidade no CI:** formatação, Clippy (pedantic), testes em Linux, macOS e Windows, cobertura, MSRV, verificação de licenças e origens, CodeQL.
+- **Registro de decisões:** toda escolha não óbvia está escrita em [docs/decisions.pt-BR.md](docs/decisions.pt-BR.md).
+
 ## Requisitos
 
 - [Claude Code](https://code.claude.com)
@@ -103,6 +115,19 @@ Imagem estática: [docs/assets/stats-demo.png](docs/assets/stats-demo.png). Víd
 Todos os comandos e opções: [comandos](docs/commands.pt-BR.md).
 
 ## Como funciona
+
+```mermaid
+flowchart LR
+    CC[Claude Code] -->|evento de hook, JSON na entrada| H[tokred hooks<br/>fail-open]
+    H -->|decisão ou dica| CC
+    CC -->|requisições à API| P[proxy local<br/>127.0.0.1, opcional]
+    P -->|encaminhadas| API[Anthropic API]
+    H --> DB[(SQLite<br/>métricas locais)]
+    P --> DB
+    T[transcrições das sessões] --> M[tokred stats / metrics]
+    DB --> M
+    DB --> D[dashboard ao vivo]
+```
 
 O Claude Code executa um hook do tokred antes ou depois de certos eventos e passa JSON pela entrada padrão; o tokred responde com uma decisão ou uma dica de uma linha. Os hooks são fail-open: diante de qualquer erro, pânico ou timeout eles saem com código 0 e sem saída, então um bug no tokred não consegue bloquear o Claude Code. O proxy, quando habilitado, encaminha cada requisição à API da Anthropic e registra o que passou. Veja [arquitetura](docs/architecture.pt-BR.md).
 

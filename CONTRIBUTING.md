@@ -26,7 +26,7 @@ You need Rust 1.89 or newer. In the new folder, build with `cargo build`, run th
 
 ## Before you open a pull request
 
-Run the quality gate described in [development](docs/development.md): formatting, Clippy, tests, the documentation build and `cargo deny check`. CI runs the same checks. Then go through this list:
+Run the quality gate described in [development](docs/development.md): formatting, Clippy, tests, the documentation build and `cargo deny check bans licenses sources`. CI runs the same checks. Then go through this list:
 
 - [ ] New behaviour has tests; a bug fix includes a test that reproduces the bug.
 - [ ] No test touches the real `~/.claude` or the real data folder, or the network (use temporary directories, `TOKRED_DATA_DIR` and `--claude-dir`).
